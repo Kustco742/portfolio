@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stepan Kudryash — Video Editor & Motion Designer</title>
-  <meta name="description" content="Video Editor & Motion Designer. YouTube long-form, Reels & Shorts, commercials, drone and cinematic edits in Premiere Pro & After Effects. Chat-only workflow." />
+  <meta name="description" content="Video Editor & Motion Designer. YouTube long-form, Reels & Shorts, commercials, drone and cinematic edits in Premiere Pro & After Effects." />
   <meta name="theme-color" content="#080605" />
   <meta property="og:title" content="Stepan Kudryash — Video Editor & Motion Designer" />
   <meta property="og:description" content="YouTube, Reels & Shorts, commercials and cinematic edits. Premiere Pro & After Effects." />
   <meta property="og:image" content="assets/avatar.jpg" />
-  <link rel="icon" href="assets/avatar.jpg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -229,6 +230,15 @@
     <div class="player__dialog">
       <div class="player__bar">
         <span class="player__title" id="player-title"></span>
+        <div class="player__nav" id="player-nav">
+          <button type="button" class="player__btn" data-nav="prev" aria-label="Previous video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="player__count" id="player-count"></span>
+          <button type="button" class="player__btn" data-nav="next" aria-label="Next video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
         <a class="player__yt" id="player-link" href="#" target="_blank" rel="noopener" data-i18n="modal.youtube">Open on YouTube</a>
         <button type="button" class="player__close" data-close aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>

@@ -31,6 +31,8 @@ window.I18N = {
     "group.v": "Vertical · 9:16 Shorts & Reels",
     "card.watch": "Watch",
     "modal.youtube": "Open on YouTube",
+    "modal.prev": "Previous video",
+    "modal.next": "Next video",
     "modal.close": "Close",
 
     "services.eyebrow": "What I do",
@@ -108,6 +110,8 @@ window.I18N = {
     "group.v": "Вертикальные · 9:16 Shorts и Reels",
     "card.watch": "Смотреть",
     "modal.youtube": "Открыть на YouTube",
+    "modal.prev": "Предыдущее видео",
+    "modal.next": "Следующее видео",
     "modal.close": "Закрыть",
 
     "services.eyebrow": "Что я делаю",

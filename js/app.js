@@ -34,6 +34,9 @@
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
       btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
     });
+    if (prevBtn) { prevBtn.setAttribute("aria-label", t("modal.prev")); prevBtn.title = t("modal.prev"); }
+    if (nextBtn) { nextBtn.setAttribute("aria-label", t("modal.next")); nextBtn.title = t("modal.next"); }
+    if (closeBtn) closeBtn.setAttribute("aria-label", t("modal.close"));
     renderGallery();
   }
 
@@ -90,11 +93,17 @@
     );
   }
 
-  function renderGallery() {
-    if (!gridH || !gridV) return;
+  function getVisibleVideos() {
     var list = window.VIDEOS.filter(function (v) {
       return currentFilter === "all" || v.categories.indexOf(currentFilter) !== -1;
     });
+    return list.filter(function (v) { return v.format === "h"; })
+      .concat(list.filter(function (v) { return v.format === "v"; }));
+  }
+
+  function renderGallery() {
+    if (!gridH || !gridV) return;
+    var list = getVisibleVideos();
     var h = list.filter(function (v) { return v.format === "h"; });
     var vv = list.filter(function (v) { return v.format === "v"; });
 
@@ -123,31 +132,62 @@
   var frameWrap = document.getElementById("player-frame");
   var modalTitle = document.getElementById("player-title");
   var modalLink = document.getElementById("player-link");
+  var playerNav = document.getElementById("player-nav");
+  var playerCount = document.getElementById("player-count");
+  var prevBtn = modal.querySelector('[data-nav="prev"]');
+  var nextBtn = modal.querySelector('[data-nav="next"]');
+  var closeBtn = modal.querySelector(".player__close");
   var lastFocus = null;
   var closeTimer = null;
+  var currentVideoId = null;
 
-  function openPlayer(id) {
-    var v = window.VIDEOS.find(function (x) { return x.id === id; });
-    if (!v) return;
+  function openPlayer(id, keepFocus) {
+    var list = getVisibleVideos();
+    var idx = list.findIndex(function (x) { return x.id === id; });
+    if (idx === -1) {
+      list = window.VIDEOS;
+      idx = list.findIndex(function (x) { return x.id === id; });
+    }
+    if (idx === -1) return;
+    var v = list[idx];
+    var alreadyOpen = !modal.hidden && modal.classList.contains("is-open");
+
     clearTimeout(closeTimer);
-    lastFocus = document.activeElement;
+    if (!alreadyOpen) lastFocus = document.activeElement;
+    currentVideoId = v.id;
+
     modal.classList.toggle("is-vertical", v.format === "v");
     modalTitle.textContent = v.title[lang] || v.title.en;
-    modalLink.href = watchUrl(v);
+    if (modalLink) modalLink.href = watchUrl(v);
+    if (playerNav) playerNav.hidden = list.length <= 1;
+    if (playerCount) playerCount.textContent = (idx + 1) + " / " + list.length;
+
     frameWrap.innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id +
       '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + escapeHtml(v.title.en) +
       '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen ' +
       'referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+
     modal.hidden = false;
-    requestAnimationFrame(function () { modal.classList.add("is-open"); });
-    body.classList.add("no-scroll");
-    modal.querySelector(".player__close").focus();
+    if (!alreadyOpen) {
+      requestAnimationFrame(function () { modal.classList.add("is-open"); });
+      body.classList.add("no-scroll");
+    }
+    if (!keepFocus && closeBtn) closeBtn.focus();
+  }
+
+  function stepPlayer(delta) {
+    var list = getVisibleVideos();
+    if (list.length <= 1) return;
+    var idx = list.findIndex(function (x) { return x.id === currentVideoId; });
+    var nextIdx = (idx + delta + list.length) % list.length;
+    openPlayer(list[nextIdx].id, true);
   }
 
   function closePlayer() {
     modal.classList.remove("is-open");
     body.classList.remove("no-scroll");
+    currentVideoId = null;
     clearTimeout(closeTimer);
     closeTimer = setTimeout(function () {
       modal.hidden = true;
@@ -157,12 +197,17 @@
   }
 
   document.addEventListener("click", function (e) {
+    var navBtn = e.target.closest("[data-nav]");
+    if (navBtn) { stepPlayer(navBtn.dataset.nav === "next" ? 1 : -1); return; }
     var card = e.target.closest(".card[data-id]");
     if (card) { openPlayer(card.dataset.id); return; }
     if (e.target.closest("[data-close]")) closePlayer();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !modal.hidden) closePlayer();
+    if (modal.hidden) return;
+    if (e.key === "Escape") closePlayer();
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stepPlayer(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); stepPlayer(1); }
   });
 
   /* ---------- Header state & reveal ---------- */
