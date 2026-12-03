@@ -10,6 +10,41 @@
   }
   var currentFilter = "all";
 
+  var RU_TIMEZONES = [
+    "Europe/Moscow", "Europe/Kaliningrad", "Europe/Samara", "Europe/Volgograd",
+    "Europe/Saratov", "Europe/Astrakhan", "Europe/Ulyanovsk", "Europe/Kirov",
+    "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk", "Asia/Barnaul",
+    "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk",
+    "Asia/Chita", "Asia/Yakutsk", "Asia/Khandyga", "Asia/Vladivostok",
+    "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk",
+    "Asia/Kamchatka", "Asia/Anadyr"
+  ];
+  var userTz = "";
+  try { userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var isRuTz = RU_TIMEZONES.indexOf(userTz) !== -1;
+  var preferredPlayer = isRuTz ? "kinescope" : "youtube";
+  var manualPlayerChoice = false;
+
+  if (!isRuTz) {
+    (function probeYouTube() {
+      var done = false;
+      var img = new Image();
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (!manualPlayerChoice) preferredPlayer = "kinescope";
+      }, 3000);
+      img.onload = function () { done = true; clearTimeout(timer); };
+      img.onerror = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (!manualPlayerChoice) preferredPlayer = "kinescope";
+      };
+      img.src = "https://i.ytimg.com/vi/khXdOyKE-Cg/default.jpg?_=" + Date.now();
+    })();
+  }
+
   function t(key) {
     var dict = window.I18N[lang] || window.I18N.en;
     return dict[key] != null ? dict[key] : (window.I18N.en[key] || key);
@@ -55,16 +90,19 @@
   var groupV = document.getElementById("group-v");
 
   function thumbUrl(v) {
-    // Для Shorts hqdefault (4:3 с вертикальным кадром по центру) аккуратно кропается в 9:16
+    if (v.thumb) return v.thumb;
+    var ytId = v.yt || v.id;
     return v.format === "v"
-      ? "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"
-      : "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg";
+      ? "https://i.ytimg.com/vi/" + ytId + "/hqdefault.jpg"
+      : "https://i.ytimg.com/vi/" + ytId + "/maxresdefault.jpg";
   }
 
   function watchUrl(v) {
+    var ytId = v.yt;
+    if (!ytId) return "";
     return v.format === "v"
-      ? "https://www.youtube.com/shorts/" + v.id
-      : "https://www.youtube.com/watch?v=" + v.id;
+      ? "https://www.youtube.com/shorts/" + ytId
+      : "https://www.youtube.com/watch?v=" + ytId;
   }
 
   function cardHtml(v, i) {
@@ -77,8 +115,7 @@
       '<button type="button" class="card card--' + v.format + '" data-id="' + v.id + '" ' +
       'style="--i:' + i + '" aria-label="' + escapeHtml(t("card.watch")) + ": " + title + '">' +
         '<span class="card__media">' +
-          '<img src="' + thumbUrl(v) + '" alt="" loading="lazy" decoding="async" ' +
-          'onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg\'}">' +
+          '<img src="' + thumbUrl(v) + '" alt="" loading="lazy" decoding="async">' +
           '<span class="card__shade"></span>' +
           '<span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
           '<span class="card__dur">' + escapeHtml(v.duration) + "</span>" +
@@ -132,6 +169,7 @@
   var frameWrap = document.getElementById("player-frame");
   var modalTitle = document.getElementById("player-title");
   var modalLink = document.getElementById("player-link");
+  var switchBtn = document.getElementById("player-switch");
   var playerNav = document.getElementById("player-nav");
   var playerCount = document.getElementById("player-count");
   var prevBtn = modal.querySelector('[data-nav="prev"]');
@@ -140,8 +178,36 @@
   var lastFocus = null;
   var closeTimer = null;
   var currentVideoId = null;
+  var activeSource = "youtube";
 
-  function openPlayer(id, keepFocus) {
+  function resolveSource(v, desired) {
+    if (desired === "kinescope" && v.kinescope) return "kinescope";
+    if (desired === "youtube" && v.yt) return "youtube";
+    return v.kinescope ? "kinescope" : "youtube";
+  }
+
+  function embedHtml(v, source) {
+    if (source === "kinescope") {
+      return '<iframe src="https://kinescope.io/embed/' + v.kinescope +
+        '?autoplay=1" title="' + escapeHtml(v.title.en) +
+        '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen></iframe>';
+    }
+    return '<iframe src="https://www.youtube-nocookie.com/embed/' + v.yt +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + escapeHtml(v.title.en) +
+      '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen ' +
+      'referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+
+  function updateSwitchBtn(v) {
+    if (!switchBtn) return;
+    var hasBoth = Boolean(v.yt && v.kinescope);
+    switchBtn.hidden = !hasBoth;
+    if (hasBoth) {
+      switchBtn.textContent = activeSource === "youtube" ? t("modal.toKinescope") : t("modal.toYoutube");
+    }
+  }
+
+  function openPlayer(id, keepFocus, forceSource) {
     var list = getVisibleVideos();
     var idx = list.findIndex(function (x) { return x.id === id; });
     if (idx === -1) {
@@ -155,18 +221,20 @@
     clearTimeout(closeTimer);
     if (!alreadyOpen) lastFocus = document.activeElement;
     currentVideoId = v.id;
+    activeSource = resolveSource(v, forceSource || preferredPlayer);
 
     modal.classList.toggle("is-vertical", v.format === "v");
     modalTitle.textContent = v.title[lang] || v.title.en;
-    if (modalLink) modalLink.href = watchUrl(v);
+    if (modalLink) {
+      var ytHref = watchUrl(v);
+      modalLink.hidden = !ytHref;
+      if (ytHref) modalLink.href = ytHref;
+    }
+    updateSwitchBtn(v);
     if (playerNav) playerNav.hidden = list.length <= 1;
     if (playerCount) playerCount.textContent = (idx + 1) + " / " + list.length;
 
-    frameWrap.innerHTML =
-      '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id +
-      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + escapeHtml(v.title.en) +
-      '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen ' +
-      'referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    frameWrap.innerHTML = embedHtml(v, activeSource);
 
     modal.hidden = false;
     if (!alreadyOpen) {
@@ -197,6 +265,13 @@
   }
 
   document.addEventListener("click", function (e) {
+    if (e.target.closest("#player-switch") && currentVideoId) {
+      var nextSrc = activeSource === "youtube" ? "kinescope" : "youtube";
+      manualPlayerChoice = true;
+      preferredPlayer = nextSrc;
+      openPlayer(currentVideoId, true, nextSrc);
+      return;
+    }
     var navBtn = e.target.closest("[data-nav]");
     if (navBtn) { stepPlayer(navBtn.dataset.nav === "next" ? 1 : -1); return; }
     var card = e.target.closest(".card[data-id]");

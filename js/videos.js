@@ -2,7 +2,10 @@
  * ЕДИНЫЙ КАТАЛОГ ВИДЕО — используется и на index.html, и на upwork.html.
  *
  * Чтобы добавить ролик, скопируй любой объект и поменяй поля:
- *   id         — ID ролика на YouTube (то, что после "v=" или после "/shorts/")
+ *   id         — уникальный ID (обычно YouTube ID или короткий слаг)
+ *   yt         — ID ролика на YouTube (или "" если пока только в Kinescope)
+ *   kinescope  — ID ролика на Kinescope (из ссылки https://kinescope.io/<ID>)
+ *   thumb      — локальная обложка в assets/thumbs/ (чтобы грузилась без VPN)
  *   format     — "h" (горизонтальное 16:9) или "v" (вертикальное 9:16 Shorts/Reels)
  *   duration   — длительность, например "1:04"
  *   categories — любые из: "youtube", "reels", "commercial", "cinematic"
@@ -12,6 +15,9 @@
 window.VIDEOS = [
   {
     id: "khXdOyKE-Cg",
+    yt: "khXdOyKE-Cg",
+    kinescope: "rZSZXAqqp1E4DhjoWNrgVT",
+    thumb: "assets/thumbs/khXdOyKE-Cg.jpg",
     format: "h",
     duration: "4:34",
     categories: ["youtube"],
@@ -27,6 +33,9 @@ window.VIDEOS = [
   },
   {
     id: "hK5Me1OSZwM",
+    yt: "hK5Me1OSZwM",
+    kinescope: "xAKEhWNdZnq4529tEVZ96L",
+    thumb: "assets/thumbs/hK5Me1OSZwM.jpg",
     format: "h",
     duration: "1:00",
     categories: ["commercial"],
@@ -42,6 +51,9 @@ window.VIDEOS = [
   },
   {
     id: "iNIK9xFXIeU",
+    yt: "iNIK9xFXIeU",
+    kinescope: "wTKMdsGRLLMFQAKYveZxz2",
+    thumb: "assets/thumbs/iNIK9xFXIeU.jpg",
     format: "h",
     duration: "0:56",
     categories: ["commercial", "cinematic"],
@@ -57,6 +69,9 @@ window.VIDEOS = [
   },
   {
     id: "fkMmVGlvViY",
+    yt: "fkMmVGlvViY",
+    kinescope: "ewX3nhaAzVBkJWQ2jU61VD",
+    thumb: "assets/thumbs/fkMmVGlvViY.jpg",
     format: "h",
     duration: "0:56",
     categories: ["cinematic"],
@@ -72,6 +87,9 @@ window.VIDEOS = [
   },
   {
     id: "sXevumYhdWw",
+    yt: "sXevumYhdWw",
+    kinescope: "jAmUWgk9YW9GDqjAqkyiUt",
+    thumb: "assets/thumbs/sXevumYhdWw.jpg",
     format: "h",
     duration: "1:16",
     categories: ["cinematic"],
@@ -87,6 +105,9 @@ window.VIDEOS = [
   },
   {
     id: "P_P54TPu41A",
+    yt: "P_P54TPu41A",
+    kinescope: "gpecVx6ReHCgnnRbHMiC3t",
+    thumb: "assets/thumbs/P_P54TPu41A.jpg",
     format: "h",
     duration: "1:54",
     categories: ["cinematic"],
@@ -102,6 +123,9 @@ window.VIDEOS = [
   },
   {
     id: "alG0-709Irg",
+    yt: "alG0-709Irg",
+    kinescope: "sytPJA9zXUudxnzUBbqVMA",
+    thumb: "assets/thumbs/alG0-709Irg.jpg",
     format: "v",
     duration: "1:04",
     categories: ["reels"],
@@ -117,6 +141,9 @@ window.VIDEOS = [
   },
   {
     id: "ClZuS184tF0",
+    yt: "ClZuS184tF0",
+    kinescope: "o8ZFHZQQnAnDndVG5Yt8YY",
+    thumb: "assets/thumbs/ClZuS184tF0.jpg",
     format: "v",
     duration: "0:26",
     categories: ["reels", "commercial"],
@@ -129,5 +156,23 @@ window.VIDEOS = [
       ru: "Вертикальное промо запуска курса — динамичный монтаж и моушн-дизайн под Reels и Shorts."
     },
     tags: ["Reels ad", "Launch", "Motion design"]
+  },
+  {
+    id: "faceless-edu",
+    yt: "",
+    kinescope: "v7BniuQNcdhHnwcEjiCScr",
+    thumb: "assets/thumbs/faceless-edu.jpg",
+    format: "v",
+    duration: "0:42",
+    categories: ["reels", "youtube"],
+    title: {
+      en: "Faceless Educational Short | Kinetic Typography & Paper Transitions",
+      ru: "Обучающий Shorts | Кинетическая типографика и анимация"
+    },
+    desc: {
+      en: "Vertical educational explainer with paper cutout transitions, kinetic typography synced to voiceover and AI-animated illustrations.",
+      ru: "Вертикальный обучающий ролик: бумажные переходы, кинетическая типографика в такт озвучке и AI-анимация."
+    },
+    tags: ["Shorts", "Faceless", "Typography"]
   }
 ];
