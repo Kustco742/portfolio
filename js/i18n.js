@@ -72,8 +72,7 @@ window.I18N = {
     "c.chd": "More edits & behind the scenes",
     "c.up": "Upwork",
     "c.upd": "Hire with Upwork protection",
-    "c.yt": "YTJobs",
-    "c.ytd": "My YouTube talent profile",
+    "c.mail": "Email",
     "c.upworkBtn": "Message me on Upwork to discuss your edit",
 
     "footer.made": "Video Editor & Motion Designer"
@@ -151,8 +150,7 @@ window.I18N = {
     "c.chd": "Больше эдитов и бэкстейдж",
     "c.up": "Upwork",
     "c.upd": "Работа с защитой Upwork",
-    "c.yt": "YTJobs",
-    "c.ytd": "Мой профиль на YTJobs",
+    "c.mail": "Почта",
     "c.upworkBtn": "Написать мне на Upwork",
 
     "footer.made": "Видеомонтажёр и моушн-дизайнер"

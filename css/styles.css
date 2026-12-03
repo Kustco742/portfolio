@@ -357,8 +357,9 @@ button { font: inherit; color: inherit; }
 }
 .link--main .link__icon { color: #1a0f06; background: linear-gradient(135deg, var(--gold), var(--amber)); border: 0; }
 .link__icon svg { width: 20px; height: 20px; }
+.link > span:last-child { min-width: 0; }
 .link__t { display: block; font-weight: 800; font-size: 14.5px; line-height: 1.3; }
-.link__d { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.link__d { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 .contact__cta { margin-top: 32px; }
 
 /* ---------- Footer ---------- */
