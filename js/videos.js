@@ -14,42 +14,6 @@
  */
 window.VIDEOS = [
   {
-    id: "khXdOyKE-Cg",
-    yt: "khXdOyKE-Cg",
-    kinescope: "rZSZXAqqp1E4DhjoWNrgVT",
-    thumb: "assets/thumbs/khXdOyKE-Cg.jpg",
-    format: "h",
-    duration: "4:34",
-    categories: ["youtube"],
-    title: {
-      en: "Educational Video for an English Teacher",
-      ru: "Обучающее видео для преподавателя английского"
-    },
-    desc: {
-      en: "Long-form talking-head lesson with clean storytelling, on-screen text and pacing that keeps viewers watching.",
-      ru: "Long-form урок в формате talking-head: чистый сторителлинг, текст на экране и темп, который удерживает зрителя."
-    },
-    tags: ["Long-form", "Talking-head", "Education"]
-  },
-  {
-    id: "hK5Me1OSZwM",
-    yt: "hK5Me1OSZwM",
-    kinescope: "xAKEhWNdZnq4529tEVZ96L",
-    thumb: "assets/thumbs/hK5Me1OSZwM.jpg",
-    format: "h",
-    duration: "1:00",
-    categories: ["commercial"],
-    title: {
-      en: "High-Energy Promo | FSCR Community",
-      ru: "Энергичное промо | FSCR Community"
-    },
-    desc: {
-      en: "Hype promo for a creator community: fast rhythmic cuts, punchy sound design and motion accents.",
-      ru: "Хайп-промо для комьюнити: быстрые ритмичные склейки, плотный саунд-дизайн и моушн-акценты."
-    },
-    tags: ["Promo", "YouTube Ads", "Rhythmic cuts"]
-  },
-  {
     id: "iNIK9xFXIeU",
     yt: "iNIK9xFXIeU",
     kinescope: "wTKMdsGRLLMFQAKYveZxz2",
@@ -66,24 +30,6 @@ window.VIDEOS = [
       ru: "Авто-реклама с дрон-кадрами, speed-рампами и точной синхронизацией с музыкой и SFX."
     },
     tags: ["Commercial", "Automotive", "Speed ramps"]
-  },
-  {
-    id: "fkMmVGlvViY",
-    yt: "fkMmVGlvViY",
-    kinescope: "ewX3nhaAzVBkJWQ2jU61VD",
-    thumb: "assets/thumbs/fkMmVGlvViY.jpg",
-    format: "h",
-    duration: "0:56",
-    categories: ["cinematic"],
-    title: {
-      en: "Dynamic Aerial Travel Edit",
-      ru: "Динамичный тревел-эдит с аэросъёмкой"
-    },
-    desc: {
-      en: "Drone & FPV footage cut into a smooth travel piece with color grading and ambient sound design.",
-      ru: "Дрон и FPV-кадры в плавном тревел-ролике с цветокоррекцией и атмосферным саунд-дизайном."
-    },
-    tags: ["Drone / FPV", "Travel", "Color grading"]
   },
   {
     id: "sXevumYhdWw",
@@ -104,6 +50,24 @@ window.VIDEOS = [
     tags: ["Cinematic", "Lifestyle", "Event recap"]
   },
   {
+    id: "fkMmVGlvViY",
+    yt: "fkMmVGlvViY",
+    kinescope: "ewX3nhaAzVBkJWQ2jU61VD",
+    thumb: "assets/thumbs/fkMmVGlvViY.jpg",
+    format: "h",
+    duration: "0:56",
+    categories: ["cinematic"],
+    title: {
+      en: "Dynamic Aerial Travel Edit",
+      ru: "Динамичный тревел-эдит с аэросъёмкой"
+    },
+    desc: {
+      en: "Drone & FPV footage cut into a smooth travel piece with color grading and ambient sound design.",
+      ru: "Дрон и FPV-кадры в плавном тревел-ролике с цветокоррекцией и атмосферным саунд-дизайном."
+    },
+    tags: ["Drone / FPV", "Travel", "Color grading"]
+  },
+  {
     id: "P_P54TPu41A",
     yt: "P_P54TPu41A",
     kinescope: "gpecVx6ReHCgnnRbHMiC3t",
@@ -120,6 +84,42 @@ window.VIDEOS = [
       ru: "Музыкальный танцевальный эдит: монтаж в бит, VFX-акценты и креативная цветокоррекция."
     },
     tags: ["Music video", "Dance", "VFX"]
+  },
+  {
+    id: "hK5Me1OSZwM",
+    yt: "hK5Me1OSZwM",
+    kinescope: "xAKEhWNdZnq4529tEVZ96L",
+    thumb: "assets/thumbs/hK5Me1OSZwM.jpg",
+    format: "h",
+    duration: "1:00",
+    categories: ["commercial"],
+    title: {
+      en: "High-Energy Promo | FSCR Community",
+      ru: "Энергичное промо | FSCR Community"
+    },
+    desc: {
+      en: "Hype promo for a creator community: fast rhythmic cuts, punchy sound design and motion accents.",
+      ru: "Хайп-промо для комьюнити: быстрые ритмичные склейки, плотный саунд-дизайн и моушн-акценты."
+    },
+    tags: ["Promo", "YouTube Ads", "Rhythmic cuts"]
+  },
+  {
+    id: "khXdOyKE-Cg",
+    yt: "khXdOyKE-Cg",
+    kinescope: "rZSZXAqqp1E4DhjoWNrgVT",
+    thumb: "assets/thumbs/khXdOyKE-Cg.jpg",
+    format: "h",
+    duration: "4:34",
+    categories: ["youtube"],
+    title: {
+      en: "Educational Video for an English Teacher",
+      ru: "Обучающее видео для преподавателя английского"
+    },
+    desc: {
+      en: "Long-form talking-head lesson with clean storytelling, on-screen text and pacing that keeps viewers watching.",
+      ru: "Long-form урок в формате talking-head: чистый сторителлинг, текст на экране и темп, который удерживает зрителя."
+    },
+    tags: ["Long-form", "Talking-head", "Education"]
   },
   {
     id: "alG0-709Irg",
