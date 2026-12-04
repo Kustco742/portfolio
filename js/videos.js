@@ -159,7 +159,7 @@ window.VIDEOS = [
   },
   {
     id: "faceless-edu",
-    yt: "",
+    yt: "NfBArZF5S1w",
     kinescope: "v7BniuQNcdhHnwcEjiCScr",
     thumb: "assets/thumbs/faceless-edu.jpg",
     format: "v",
