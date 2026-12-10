@@ -2,14 +2,15 @@
   "use strict";
 
   var body = document.body;
-  var variant = body.dataset.variant || "main"; // "main" | "upwork"
+  var isUpwork = body.dataset.variant === "upwork";
   var lang = "en";
-  if (variant === "main") {
-    try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
-    if (!window.I18N[lang]) lang = "en";
+  if (!isUpwork) {
+    try { lang = localStorage.getItem("v2_lang") || "en"; } catch (e) {}
   }
+  if (!window.I18N[lang]) lang = "en";
   var currentFilter = "all";
 
+  /* ---------- Region & player auto-selection ---------- */
   var RU_TIMEZONES = [
     "Europe/Moscow", "Europe/Kaliningrad", "Europe/Samara", "Europe/Volgograd",
     "Europe/Saratov", "Europe/Astrakhan", "Europe/Ulyanovsk", "Europe/Kirov",
@@ -62,9 +63,6 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.dataset.i18n);
     });
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-      el.innerHTML = t(el.dataset.i18nHtml);
-    });
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
       btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
@@ -78,7 +76,7 @@
   document.querySelectorAll("[data-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       lang = btn.dataset.lang;
-      try { localStorage.setItem("lang", lang); } catch (e) {}
+      try { localStorage.setItem("v2_lang", lang); } catch (e) {}
       applyI18n();
     });
   });
@@ -88,43 +86,39 @@
   var gridV = document.getElementById("grid-v");
   var groupH = document.getElementById("group-h");
   var groupV = document.getElementById("group-v");
-
-  function thumbUrl(v) {
-    if (v.thumb) return v.thumb;
-    var ytId = v.yt || v.id;
-    return v.format === "v"
-      ? "https://i.ytimg.com/vi/" + ytId + "/hqdefault.jpg"
-      : "https://i.ytimg.com/vi/" + ytId + "/maxresdefault.jpg";
-  }
+  var workCount = document.getElementById("work-count");
 
   function watchUrl(v) {
-    var ytId = v.yt;
-    if (!ytId) return "";
+    if (!v.yt) return "";
     return v.format === "v"
-      ? "https://www.youtube.com/shorts/" + ytId
-      : "https://www.youtube.com/watch?v=" + ytId;
+      ? "https://www.youtube.com/shorts/" + v.yt
+      : "https://www.youtube.com/watch?v=" + v.yt;
   }
 
-  function cardHtml(v, i) {
+  function pad(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function cardHtml(v, idx) {
     var title = escapeHtml(v.title[lang] || v.title.en);
-    var desc = escapeHtml(v.desc[lang] || v.desc.en);
-    var tags = (v.tags || []).map(function (tag) {
-      return '<span class="tag">' + escapeHtml(tag) + "</span>";
-    }).join("");
+    var meta = escapeHtml((v.meta && (v.meta[lang] || v.meta.en)) || "");
+    var loopAttr = v.loop ? ' data-loop="' + escapeHtml(v.loop) + '"' : "";
+    var loopEl = v.loop ? '<video class="card__loop" muted loop playsinline preload="none"></video>' : "";
     return (
-      '<button type="button" class="card card--' + v.format + '" data-id="' + v.id + '" ' +
-      'style="--i:' + i + '" aria-label="' + escapeHtml(t("card.watch")) + ": " + title + '">' +
+      '<button type="button" class="card card--' + v.format + '" data-id="' + v.id + '"' + loopAttr + ' ' +
+      'style="--i:' + idx + '" aria-label="' + escapeHtml(t("card.watch")) + ": " + title + '">' +
         '<span class="card__media">' +
-          '<img src="' + thumbUrl(v) + '" alt="" loading="lazy" decoding="async">' +
-          '<span class="card__shade"></span>' +
+          '<img class="card__img" src="' + escapeHtml(v.thumb) + '" alt="" loading="lazy" decoding="async">' +
+          loopEl +
           '<span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
           '<span class="card__dur">' + escapeHtml(v.duration) + "</span>" +
-          (v.format === "v" ? '<span class="card__fmt">9:16</span>' : "") +
         "</span>" +
-        '<span class="card__body">' +
-          '<span class="card__title">' + title + "</span>" +
-          '<span class="card__desc">' + desc + "</span>" +
-          '<span class="card__tags">' + tags + "</span>" +
+        '<span class="card__row">' +
+          '<span class="card__left">' +
+            '<span class="card__num">' + pad(idx + 1) + "</span>" +
+            '<span class="card__title">' + title + "</span>" +
+          "</span>" +
+          '<span class="card__meta">' + meta + "</span>" +
         "</span>" +
       "</button>"
     );
@@ -144,12 +138,11 @@
     var h = list.filter(function (v) { return v.format === "h"; });
     var vv = list.filter(function (v) { return v.format === "v"; });
 
-    gridH.innerHTML = h.map(cardHtml).join("");
-    gridV.innerHTML = vv.map(cardHtml).join("");
+    gridH.innerHTML = h.map(function (v, i) { return cardHtml(v, i); }).join("");
+    gridV.innerHTML = vv.map(function (v, i) { return cardHtml(v, h.length + i); }).join("");
     groupH.hidden = h.length === 0;
     groupV.hidden = vv.length === 0;
-
-    gridH.classList.toggle("grid--few", h.length > 0 && h.length < 3);
+    if (workCount) workCount.textContent = "(" + pad(list.length) + ")";
   }
 
   document.querySelectorAll("[data-filter]").forEach(function (btn) {
@@ -163,6 +156,38 @@
       renderGallery();
     });
   });
+
+  /* ---------- Hover loop preview on desktop pointers ---------- */
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("pointerenter", function (e) {
+      var card = (e.target && e.target.nodeType === 1 && e.target.matches(".card[data-loop]")) ? e.target : null;
+      if (!card) return;
+      var vid = card.querySelector(".card__loop");
+      if (!vid) return;
+      if (!vid.getAttribute("src")) vid.src = card.dataset.loop;
+      if (vid.readyState >= 1 && vid.paused) {
+        try { vid.currentTime = 0; } catch (err) {}
+      }
+      var showPlaying = function () {
+        if (card.matches(":hover")) card.classList.add("is-playing");
+      };
+      vid.addEventListener("playing", showPlaying, { once: true });
+      var p = vid.play();
+      if (p && p.then) {
+        p.then(function () {
+          if (vid.readyState >= 3) showPlaying();
+        }).catch(function () {});
+      }
+    }, true);
+
+    document.addEventListener("pointerleave", function (e) {
+      var card = (e.target && e.target.nodeType === 1 && e.target.matches(".card[data-loop]")) ? e.target : null;
+      if (!card) return;
+      card.classList.remove("is-playing");
+      var vid = card.querySelector(".card__loop");
+      if (vid) vid.pause();
+    }, true);
+  }
 
   /* ---------- Modal player ---------- */
   var modal = document.getElementById("player");
@@ -207,6 +232,28 @@
     }
   }
 
+  function openShowreel() {
+    var alreadyOpen = !modal.hidden && modal.classList.contains("is-open");
+    clearTimeout(closeTimer);
+    if (!alreadyOpen) lastFocus = document.activeElement;
+    currentVideoId = null;
+
+    modal.classList.remove("is-vertical");
+    modalTitle.textContent = t("reel.modalTitle");
+    if (modalLink) modalLink.hidden = true;
+    if (switchBtn) switchBtn.hidden = true;
+    if (playerNav) playerNav.hidden = true;
+
+    var reelSrc = isUpwork ? "assets/loops/showreel-upwork.mp4" : "assets/loops/showreel-full.mp4";
+    frameWrap.innerHTML = '<video src="' + reelSrc + '" controls autoplay playsinline></video>';
+    modal.hidden = false;
+    if (!alreadyOpen) {
+      requestAnimationFrame(function () { modal.classList.add("is-open"); });
+      body.classList.add("no-scroll");
+    }
+    if (closeBtn) closeBtn.focus();
+  }
+
   function openPlayer(id, keepFocus, forceSource) {
     var list = getVisibleVideos();
     var idx = list.findIndex(function (x) { return x.id === id; });
@@ -245,6 +292,7 @@
   }
 
   function stepPlayer(delta) {
+    if (!currentVideoId) return;
     var list = getVisibleVideos();
     if (list.length <= 1) return;
     var idx = list.findIndex(function (x) { return x.id === currentVideoId; });
@@ -252,7 +300,7 @@
     openPlayer(list[nextIdx].id, true);
   }
 
-  function closePlayer() {
+  function closePlayer(restoreFocus) {
     modal.classList.remove("is-open");
     body.classList.remove("no-scroll");
     currentVideoId = null;
@@ -260,11 +308,12 @@
     closeTimer = setTimeout(function () {
       modal.hidden = true;
       frameWrap.innerHTML = "";
-    }, 250);
-    if (lastFocus) lastFocus.focus();
+    }, 200);
+    if (restoreFocus && lastFocus) lastFocus.focus();
   }
 
   document.addEventListener("click", function (e) {
+    if (e.target.closest("#reel-trigger")) { openShowreel(); return; }
     if (e.target.closest("#player-switch") && currentVideoId) {
       var nextSrc = activeSource === "youtube" ? "kinescope" : "youtube";
       manualPlayerChoice = true;
@@ -276,31 +325,15 @@
     if (navBtn) { stepPlayer(navBtn.dataset.nav === "next" ? 1 : -1); return; }
     var card = e.target.closest(".card[data-id]");
     if (card) { openPlayer(card.dataset.id); return; }
-    if (e.target.closest("[data-close]")) closePlayer();
+    if (e.target.closest("[data-close]")) closePlayer(false);
   });
+
   document.addEventListener("keydown", function (e) {
     if (modal.hidden) return;
-    if (e.key === "Escape") closePlayer();
+    if (e.key === "Escape") closePlayer(true);
     else if (e.key === "ArrowLeft") { e.preventDefault(); stepPlayer(-1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); stepPlayer(1); }
   });
-
-  /* ---------- Header state & reveal ---------- */
-  var header = document.querySelector(".header");
-  function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 12); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
-  }
 
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
