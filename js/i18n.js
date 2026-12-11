@@ -36,15 +36,12 @@ window.I18N = {
 
     "contact.eyebrow": "Contact",
     "c.tg": "Telegram",
-    "c.tgd": "@StepanKudryash",
     "c.ch": "Channel",
-    "c.chd": "@kudryash_edit",
     "c.up": "Upwork",
     "c.upd": "Profile",
     "c.upworkMsg": "Message on Upwork",
     "c.upworkNote": "All communication and contracts handled directly via Upwork.",
     "c.mail": "Email",
-    "c.maild": "kudryash.stepan@gmail.com",
 
     "modal.youtube": "Open on YouTube",
     "modal.toKinescope": "Use Kinescope",
@@ -67,6 +64,7 @@ window.I18N = {
     "hero.status": "Открыт к проектам",
     "hero.tools": "Premiere Pro · After Effects",
     "reel.label": "ШОУРИЛ 2026 · 0:27",
+    "reel.labelUpwork": "ШОУРИЛ 2026 · 0:24",
     "reel.play": "Смотреть шоурил",
     "reel.modalTitle": "Шоурил 2026",
 
@@ -92,13 +90,12 @@ window.I18N = {
 
     "contact.eyebrow": "Контакты",
     "c.tg": "Telegram",
-    "c.tgd": "@StepanKudryash",
     "c.ch": "Канал с работами",
-    "c.chd": "@kudryash_edit",
     "c.up": "Upwork",
     "c.upd": "Профиль",
+    "c.upworkMsg": "Написать на Upwork",
+    "c.upworkNote": "Общение и контракты напрямую на Upwork.",
     "c.mail": "Почта",
-    "c.maild": "kudryash.stepan@gmail.com",
 
     "modal.youtube": "Открыть на YouTube",
     "modal.toKinescope": "Плеер: Kinescope",
