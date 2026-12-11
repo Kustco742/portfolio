@@ -5,13 +5,42 @@ window.I18N = {
     "nav.contact": "Contact",
     "nav.tg": "Telegram",
 
-    "hero.title": "Video Editor & Motion Designer.",
-    "hero.sub": "Commercials, YouTube & high-retention Reels.",
-    "hero.status": "Available for projects",
-    "hero.tools": "Premiere Pro · After Effects",
-    "reel.label": "SHOWREEL 2026 · 0:27",
-    "reel.labelUpwork": "SHOWREEL 2026 · 0:24",
-    "reel.play": "Play Showreel",
+    "stage.hint": "Scroll to explore ↓",
+    "stage.hintLast": "Continue to all works ↓",
+    "stage.skip": "Skip to all works ↓",
+    "stage.steps": [
+      {
+        eyebrow: "01 / 04 · SHOWREEL 2026",
+        useBrand: true,
+        sub: "Video Editor & Motion Designer · Premiere Pro & After Effects",
+        ctaPrefix: "Play Showreel · ",
+        action: "showreel"
+      },
+      {
+        eyebrow: "02 / 04 · COMMERCIAL",
+        title: "KIA Commercial",
+        sub: "Automotive showcase · Drone & sound design",
+        cta: "Watch full · 0:56",
+        action: "video",
+        videoId: "iNIK9xFXIeU"
+      },
+      {
+        eyebrow: "03 / 04 · DRONE / FPV",
+        title: "Aerial Travel Edit",
+        sub: "Speed ramps · Atmospheric sound design",
+        cta: "Watch full · 0:56",
+        action: "video",
+        videoId: "fkMmVGlvViY"
+      },
+      {
+        eyebrow: "04 / 04 · MUSIC VIDEO",
+        title: "Dance Movie — Natali",
+        sub: "Rhythm editing · Stylised VFX & color",
+        cta: "Watch full · 1:54",
+        action: "video",
+        videoId: "P_P54TPu41A"
+      }
+    ],
     "reel.modalTitle": "Showreel 2026",
 
     "work.eyebrow": "Selected work",
@@ -59,13 +88,42 @@ window.I18N = {
     "nav.contact": "Контакты",
     "nav.tg": "Telegram",
 
-    "hero.title": "Видеомонтажёр и моушн-дизайнер.",
-    "hero.sub": "Реклама, YouTube и динамичные Reels.",
-    "hero.status": "Открыт к проектам",
-    "hero.tools": "Premiere Pro · After Effects",
-    "reel.label": "ШОУРИЛ 2026 · 0:27",
-    "reel.labelUpwork": "ШОУРИЛ 2026 · 0:24",
-    "reel.play": "Смотреть шоурил",
+    "stage.hint": "Листай вниз ↓",
+    "stage.hintLast": "Дальше ко всем работам ↓",
+    "stage.skip": "Сразу к работам ↓",
+    "stage.steps": [
+      {
+        eyebrow: "01 / 04 · ШОУРИЛ 2026",
+        useBrand: true,
+        sub: "Видеомонтажёр и моушн-дизайнер · Premiere Pro & After Effects",
+        ctaPrefix: "Смотреть шоурил · ",
+        action: "showreel"
+      },
+      {
+        eyebrow: "02 / 04 · РЕКЛАМА",
+        title: "Реклама для дилера KIA",
+        sub: "Коммерческая съёмка · Дрон и саунд-дизайн",
+        cta: "Смотреть целиком · 0:56",
+        action: "video",
+        videoId: "iNIK9xFXIeU"
+      },
+      {
+        eyebrow: "03 / 04 · ДРОН / FPV",
+        title: "Тревел-эдит с дрона",
+        sub: "Speed ramps · Атмосферный саунд-дизайн",
+        cta: "Смотреть целиком · 0:56",
+        action: "video",
+        videoId: "fkMmVGlvViY"
+      },
+      {
+        eyebrow: "04 / 04 · КЛИП",
+        title: "Dance Movie — Natali",
+        sub: "Ритм-монтаж · Стилизованный VFX и цвет",
+        cta: "Смотреть целиком · 1:54",
+        action: "video",
+        videoId: "P_P54TPu41A"
+      }
+    ],
     "reel.modalTitle": "Шоурил 2026",
 
     "work.eyebrow": "Избранные работы",

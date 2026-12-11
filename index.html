@@ -49,36 +49,48 @@
   </header>
 
   <main id="top">
-    <!-- ============ HERO + SHOWREEL ============ -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero__head">
-          <div class="hero__titles">
-            <h1 class="hero__title" data-i18n="hero.title">Video Editor &amp; Motion Designer.</h1>
-            <p class="hero__sub" data-i18n="hero.sub">Commercials, YouTube &amp; high-retention Reels.</p>
-          </div>
-          <div class="hero__meta">
-            <div class="status">
-              <span class="status__dot" aria-hidden="true"></span>
-              <span data-i18n="hero.status">Available for projects</span>
-            </div>
-            <div class="mono hero__tools" data-i18n="hero.tools">Premiere Pro · After Effects</div>
-          </div>
+    <!-- ============ SCROLL-PINNED SHOWCASE (4 CHAPTERS) ============ -->
+    <section class="stage" id="stage" data-brand="Stepan Kudryash" data-reel-dur="0:27" aria-label="Featured showcase">
+      <div class="stage__sticky">
+        <div class="stage__media" aria-hidden="true">
+          <video class="stage__vid is-active" data-step="0" src="assets/loops/showreel-preview.mp4" autoplay muted loop playsinline preload="auto"></video>
+          <video class="stage__vid" data-step="1" src="assets/hero/hero-kia.mp4" muted loop playsinline preload="metadata"></video>
+          <video class="stage__vid" data-step="2" src="assets/hero/hero-aerial.mp4" muted loop playsinline preload="metadata"></video>
+          <video class="stage__vid" data-step="3" src="assets/hero/hero-dance.mp4" muted loop playsinline preload="metadata"></video>
         </div>
 
-        <button type="button" class="reel" id="reel-trigger" data-reel-src="assets/loops/showreel-full.mp4">
-          <video class="reel__video" src="assets/loops/showreel-preview.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="reel__scrim" aria-hidden="true"></span>
-          <span class="reel__bar">
-            <span class="mono reel__label" data-i18n="reel.label">SHOWREEL 2026 · 0:27</span>
-            <span class="reel__play">
-              <span class="reel__play-icon" aria-hidden="true">
+        <div class="stage__scrim" aria-hidden="true"></div>
+
+        <div class="stage__hud">
+          <div class="stage__center" id="stage-center">
+            <div class="mono stage__eyebrow" id="stage-eyebrow">01 / 04 · SHOWREEL 2026</div>
+            <h1 class="stage__title" id="stage-title">Stepan Kudryash</h1>
+            <p class="stage__sub" id="stage-sub">Video Editor &amp; Motion Designer · Premiere Pro &amp; After Effects</p>
+            <button type="button" class="stage__cta" id="stage-cta" data-step="0" data-reel-src="assets/loops/showreel-full.mp4">
+              <span class="stage__cta-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
               </span>
-              <span data-i18n="reel.play">Play Showreel</span>
-            </span>
-          </span>
-        </button>
+              <span id="stage-cta-label">Play Showreel · 0:27</span>
+            </button>
+          </div>
+
+          <aside class="stage__rail" aria-label="Showcase chapters">
+            <div class="stage__ticks">
+              <button type="button" class="stage__dot is-active" data-goto="0" aria-current="true">01</button>
+              <button type="button" class="stage__dot" data-goto="1">02</button>
+              <button type="button" class="stage__dot" data-goto="2">03</button>
+              <button type="button" class="stage__dot" data-goto="3">04</button>
+            </div>
+            <div class="stage__track" aria-hidden="true">
+              <div class="stage__fill" id="stage-fill"></div>
+            </div>
+          </aside>
+
+          <div class="wrap stage__foot">
+            <span class="mono stage__hint" id="stage-hint">Scroll to explore ↓</span>
+            <a class="mono stage__skip" href="#work" data-i18n="stage.skip">Skip to all works ↓</a>
+          </div>
+        </div>
       </div>
     </section>
 
