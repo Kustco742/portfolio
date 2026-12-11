@@ -57,12 +57,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   height: 58px;
   background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0) 100%);
   border-bottom: 1px solid transparent;
-  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 body.is-scrolled .topbar {
-  background: rgba(8, 8, 8, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(8, 8, 8, 0.94);
   border-bottom-color: var(--line);
 }
 .topbar__inner {
@@ -156,6 +154,7 @@ body.is-scrolled .topbar {
   min-height: min(540px, 100svh);
   overflow: hidden;
   background: #050505;
+  contain: layout paint;
 }
 .stage__media {
   position: absolute;
@@ -168,13 +167,14 @@ body.is-scrolled .topbar {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.035);
-  transition: opacity 0.65s var(--ease), transform 0.9s var(--ease);
+  visibility: hidden;
+  transition: opacity 0.55s var(--ease), visibility 0s linear 0.55s;
   pointer-events: none;
 }
 .stage__vid.is-active {
   opacity: 1;
-  transform: scale(1);
+  visibility: visible;
+  transition: opacity 0.55s var(--ease), visibility 0s linear 0s;
 }
 .stage__scrim {
   position: absolute;
@@ -234,10 +234,8 @@ body.is-scrolled .topbar {
   padding: 10px 18px 10px 12px;
   border-radius: 999px;
   cursor: pointer;
-  background: rgba(8, 8, 8, 0.68);
+  background: rgba(8, 8, 8, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
@@ -302,11 +300,13 @@ body.is-scrolled .topbar {
 }
 .stage__fill {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 25%;
+  inset: 0;
+  height: 100%;
   background: var(--accent);
   border-radius: 2px;
-  transition: height 0.12s linear;
+  transform-origin: top;
+  transform: scaleY(0.25);
+  will-change: transform;
 }
 
 /* Bottom showcase footer bar */
@@ -336,9 +336,7 @@ body.is-scrolled .topbar {
   padding: 7px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(8, 8, 8, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 8, 8, 0.72);
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 .stage__skip:hover {
@@ -644,9 +642,7 @@ body.is-scrolled .topbar {
 .player__backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 6, 6, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(6, 6, 6, 0.94);
 }
 .player__dialog {
   position: relative;
@@ -775,10 +771,8 @@ body.is-scrolled .topbar {
     gap: 6px;
     padding: 4px;
     border-radius: 999px;
-    background: rgba(8, 8, 8, 0.56);
+    background: rgba(8, 8, 8, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
   }
   .stage__dot {
     text-align: center;

@@ -79,6 +79,8 @@
   var activeStep = 0;
   var swapTimer = null;
   var scrollRaf = 0;
+  var stageInView = true;
+  var stageMetrics = { top: 0, height: 0, span: 0, pinned: false };
 
   function stepTitle(data) {
     return data.useBrand ? ((stage && stage.dataset.brand) || "Stepan K.") : data.title;
@@ -88,11 +90,25 @@
     return data.ctaPrefix ? (data.ctaPrefix + ((stage && stage.dataset.reelDur) || "0:24")) : data.cta;
   }
 
-  function isStagePinned() {
-    if (!stage || !stageSticky || isReducedMotion() || window.innerWidth <= 760 || window.innerHeight < 540) {
-      return false;
+  function measureStage() {
+    if (!stage || !stageSticky) {
+      stageMetrics.top = 0;
+      stageMetrics.height = 0;
+      stageMetrics.span = 0;
+      stageMetrics.pinned = false;
+      return;
     }
-    return (stage.offsetHeight - stageSticky.offsetHeight) > 40;
+    var h = stage.offsetHeight;
+    var sh = stageSticky.offsetHeight;
+    var span = Math.max(0, h - sh);
+    stageMetrics.top = stage.offsetTop;
+    stageMetrics.height = h;
+    stageMetrics.span = span;
+    stageMetrics.pinned = !isReducedMotion() && window.innerWidth > 760 && window.innerHeight >= 540 && span > 40;
+  }
+
+  function isStagePinned() {
+    return stageMetrics.pinned;
   }
 
   function pauseAllStageVideos() {
@@ -132,7 +148,7 @@
     var changed = clamped !== activeStep;
     activeStep = clamped;
 
-    var allowPlay = !isReducedMotion() && (!modal || modal.hidden);
+    var allowPlay = stageInView && !isReducedMotion() && (!modal || modal.hidden);
     stageVids.forEach(function (vid, i) {
       var on = i === clamped;
       vid.classList.toggle("is-active", on);
@@ -170,23 +186,41 @@
     if (!stage || !stageSticky) return;
 
     var y = window.scrollY || window.pageYOffset || 0;
-    var span = Math.max(0, stage.offsetHeight - stageSticky.offsetHeight);
+    var span = stageMetrics.span;
     var headerThreshold = Math.max(60, span + 24);
     body.classList.toggle("is-scrolled", y > headerThreshold);
 
-    if (!isStagePinned()) return;
+    var nowInView = y < (stageMetrics.top + stageMetrics.height + 80);
+    if (nowInView !== stageInView) {
+      stageInView = nowInView;
+      if (!stageInView) {
+        pauseAllStageVideos();
+      } else if (!isReducedMotion() && (!modal || modal.hidden)) {
+        var curVid = stageVids[activeStep];
+        if (curVid) {
+          var pPlay = curVid.play();
+          if (pPlay && pPlay.catch) pPlay.catch(function () {});
+        }
+      }
+    }
 
-    var top = stage.offsetTop;
-    var p = Math.max(0, Math.min(1, (y - top) / span));
+    if (!stageMetrics.pinned || !stageInView) return;
+
+    var p = Math.max(0, Math.min(1, (y - stageMetrics.top) / span));
 
     if (stageFill) {
-      stageFill.style.height = (25 + p * 75).toFixed(2) + "%";
+      stageFill.style.transform = "scaleY(" + (0.25 + p * 0.75).toFixed(4) + ")";
     }
 
     var nextStep = Math.min(stageVids.length - 1, Math.floor(p * stageVids.length));
     if (nextStep !== activeStep) {
       setStageStep(nextStep, true);
     }
+  }
+
+  function handleStageResize() {
+    measureStage();
+    scheduleStageUpdate();
   }
 
   function scheduleStageUpdate() {
@@ -614,8 +648,9 @@
   });
 
   if (stage) {
+    measureStage();
     window.addEventListener("scroll", scheduleStageUpdate, { passive: true });
-    window.addEventListener("resize", scheduleStageUpdate, { passive: true });
+    window.addEventListener("resize", handleStageResize, { passive: true });
     setStageStep(0, false);
     updateStageOnScroll();
   }
